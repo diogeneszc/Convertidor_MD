@@ -12,7 +12,8 @@ def main():
     adaptador_gemini = AdaptadorGemini(api_key=Config.GEMINI_API_KEY)
     gestor_archivos = GestorArchivos(
         carpeta_entrada=Config.RUTA_ENTRADA,
-        carpeta_salida=Config.RUTA_SALIDA
+        carpeta_salida=Config.RUTA_SALIDA,
+        carpeta_historico=Config.RUTA_HISTORICO
     )
 
     # 2. Registrar estrategias disponibles (en orden de prioridad)
