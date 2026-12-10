@@ -14,3 +14,4 @@ __pycache__/
 # Carpetas de trabajo local (evita subir tus documentos, imágenes o .zip privados)
 entrada/
 salida/
+historico/
