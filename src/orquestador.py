@@ -1,6 +1,6 @@
 from pathlib import Path
 from src.estrategias.base import EstrategiaConversion
-from src.servicios.gestor_archivos import GestorArchivos
+from src.service.gestor_archivos import GestorArchivos
 
 class OrquestadorConversion:
     """Coordina el procesamiento de archivos delegando cada formato a su estrategia."""
