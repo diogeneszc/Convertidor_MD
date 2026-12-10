@@ -10,6 +10,7 @@ class Config:
 
     RUTA_ENTRADA: Path = Path("entrada")
     RUTA_SALIDA: Path = Path("salida")
+    RUTA_HISTORICO: Path = Path("historico")
 
     PROMPT_IMAGEN_ES: str = (
         "Analiza esta imagen y responde estrictamente en español. "
