@@ -1,6 +1,6 @@
 from pathlib import Path
 from src.estrategias.base import EstrategiaConversion
-from src.service.gestor_archivos import GestorArchivos
+from src.servicios.gestor_archivos import GestorArchivos
 
 class OrquestadorConversion:
     """Coordina el procesamiento de archivos delegando cada formato a su estrategia."""
@@ -17,7 +17,6 @@ class OrquestadorConversion:
             return
 
         print(f"Se encontraron {len(archivos)} archivo(s). Iniciando conversión...\n")
-        archivos_convertidos: list[Path] = []
 
         for archivo in archivos:
             print(f"Procesando: {archivo.name} ...")
@@ -29,11 +28,10 @@ class OrquestadorConversion:
 
             try:
                 if estrategia.convertir(archivo, self._gestor.carpeta_salida):
-                    archivos_convertidos.append(archivo)
+                    self._gestor.mover_a_historico(archivo)
             except Exception as e:
                 print(f"  [ERROR] No se pudo convertir {archivo.name}: {e}")
 
-        self._gestor.gestionar_limpieza(archivos_convertidos)
         print("\n¡Proceso finalizado!")
 
     def _seleccionar_estrategia(self, archivo: Path) -> EstrategiaConversion | None:
